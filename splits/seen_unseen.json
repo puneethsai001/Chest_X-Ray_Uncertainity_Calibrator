@@ -1,0 +1,19 @@
+{
+  "seen_types": [
+    "brightness_down",
+    "brightness_up",
+    "contrast_down",
+    "contrast_up",
+    "gamma_corr_down",
+    "gamma_corr_up",
+    "jpeg_compression",
+    "pixelate"
+  ],
+  "unseen_types": [
+    "gaussian_blur",
+    "gaussian_noise",
+    "shot_noise",
+    "speckle_noise",
+    "impulse_noise"
+  ]
+}
