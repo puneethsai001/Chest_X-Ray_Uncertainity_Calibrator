@@ -34,7 +34,7 @@ train_model.ipynb ──► models/mobilenet_v2_seed{0-4}.pt
        │
 get_predictions.ipynb ──► outputs/preds/mobilenet_v2_seed{0-4}.npz   (logits + MC dropout outputs)
        │
-calibration.ipynb (to do) ──► temperatures, metrics, bootstrap CIs, figures
+calibration.ipynb ──► outputs/results/*.csv + outputs/figures/*  (temperatures, metrics, bootstrap CIs, figures)
        ▲
 src/calibration.py (temperature fitting + metrics)
 ```
@@ -146,8 +146,13 @@ Run the notebooks in this order. Each one reads what the previous one saved.
 - `reliability_bins`: per-bin count, confidence and accuracy, for the reliability diagrams.
 - Self-checks: run `python -m src.calibration`. They confirm a fitted T recovers a known temperature and that ECE is about 0 on perfectly calibrated data.
 
-### `notebooks/calibration.ipynb`: **to do**
+### `notebooks/calibration.ipynb`: temperature scaling, MC dropout and the H2/H3 tests
 - **Proposal:** Section 2, the three strategies, the half-B tests, bootstrap and figures.
+- Runs in about 1.5 minutes, mostly the bootstrap. It never runs a model; it only reads `outputs/preds/`.
+- **Outputs:**
+  - `outputs/results/`: `temperatures.csv`, `metrics_per_seed.csv`, `gains_vs_softmax.csv`, `main_results.csv`, `ece_gain_by_type_s4-5.csv`
+  - `outputs/figures/`: `ece_vs_severity`, `ece_gain_heatmap`, `reliability_diagrams`, each as `.png` and `.pdf`
+- **H3 is reported three ways,** because "helps less on unseen types" can be read as a smaller absolute gain, a smaller relative gain, or more ECE left over. Section 10 of the notebook explains each.
 - **Methods compared:**
 
   | Method | Temperature fit on |
